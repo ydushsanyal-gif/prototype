@@ -1,0 +1,124 @@
+﻿@model CarRentWebApplication.Models.VewModels.CarVM
+@{
+    ViewData["Title"] = "Upsert";
+    var title = Model.Car.Id != 0 ? "EDIT CAR" : "ADD CAR FOR RENT";
+
+}
+
+<div>
+    <h2 class="text-center text-uppercase text-primary">@title</h2>
+</div>
+<div class="container">
+<div class="row">
+    <div class="col-md-6">
+        <form method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger">
+            </div>
+            @if (Model.Car.Id != 0)
+            {
+                <input type="hidden" asp-for="@Model.Car.Id" />
+            }
+            <div class="form-group">
+                <label asp-for="Car.Name"></label>
+                <input asp-for="Car.Name" class="form-control" placeholder="Enter Car Name" />
+                <span asp-validation-for="Car.Name" class="text-danger"></span>
+            </div>
+            <div class="form-group ">
+                <label asp-for="Car.Discription"></label>
+                @*<input asp-for="product.Description" class="form-control" />*@
+                <textarea asp-for="Car.Discription" rows="2" class="form-control" placeholder="Add Description For Client"></textarea>
+                <span asp-validation-for="Car.Discription" class="text-danger"></span>
+            </div>
+            <div class="form-group ">
+                <label asp-for="Car.Fule"></label>
+                <input asp-for="Car.Fule" class="form-control" placeholder="Desel?/Petrol?"/>
+                <span asp-validation-for="Car.Fule" class="text-danger"></span>
+            </div>
+            <div class="form-group ">
+                <label asp-for="Car.Transmission"></label>
+                <input asp-for="Car.Transmission" class="form-control" placeholder="Manual?/Autometic" />
+                <span asp-validation-for="Car.Transmission" class="text-danger"></span>
+            </div>
+            <div class="form-group ">
+                <label asp-for="Car.DailyPrice"></label>
+                <input asp-for="Car.DailyPrice" class="form-control"  />
+                <span asp-validation-for="Car.DailyPrice" class="text-danger"></span>
+            </div>
+            <div class="form-group ">
+                <label asp-for="Car.WeekPrice"></label>
+                <input asp-for="Car.WeekPrice" class="form-control"  />
+                <span asp-validation-for="Car.WeekPrice" class="text-danger"></span>
+            </div>
+            <div class="form-group ">
+                <label asp-for="Car.CategoryId"></label>
+                @Html.DropDownListFor(m => Model.Car.CategoryId, Model.CategoryList, "Select Vechicle Category", new { @class = "form-control" })
+                <span asp-validation-for="Car.CategoryId" class="text-danger"></span>
+            </div>
+            <div class="form-group ">
+                <label asp-for="Car.Brand"></label>
+                @Html.DropDownListFor(m => Model.Car.BrandId, Model.BrandList, "Select Vechicle Brand ", new { @class = "form-control" })
+                <span asp-validation-for="Car.BrandId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Car.Imageurl"></label>
+                <input type="file" name="files" id="uploadBox" class="form-control"/>
+            </div>
+            <div class="form-group">
+                @if (Model.Car.Id != 0)
+                {
+                    <partial name="editandbacktolistbutton" />
+                }
+                else
+                {
+                    <div class="row">
+                        <div class="col">
+                            <button type="submit" onclick="ValData()" class="btn btn-success form-control">Save</button>
+                        </div>
+                        <div class="col">
+                            <a asp-action="Index" class="btn btn-primary">Back to list</a>
+                        </div>
+
+
+
+                    </div>
+                }
+            </div>
+
+        </form>
+
+    </div>
+    <div class="col-md-6">
+        @if (Model.Car.Id != 0)
+        {
+            <img src="@Model.Car.Imageurl" height="30%" width="40%" style="vertical-align:middle" />
+        }
+    </div>
+</div>
+</div>
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+    <script src="https://cdn.tiny.cloud/1/yceb7wqr2ps5v3vunieemb9syejgjl73j210uk6duakmo75e/tinymce/5/tinymce.min.js"></script>
+    <script>
+        tinymce.init({
+            selector: "textarea",
+            plugins: "lists",
+            menubar: "file edit format"
+        })
+        //function valdata() {
+        //    if (document.getElementById('uploadBox').value = "") {
+        //        swal("Error","please select image","error");
+        //        return false;
+        //    }
+        //}
+        function ValData() {
+            if (document.getElementById("uploadBox").value == "") {
+                swal("Error", "Please Select Image", "error");
+                return false;
+            }
+
+        }
+    </script>
+}
+
+

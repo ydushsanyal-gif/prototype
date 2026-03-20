@@ -1,0 +1,86 @@
+﻿@model CarRentWebApplication.Models.Booking
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor httpcontextaccessor
+<link rel="stylesheet" href="~/css/detail.css" asp-append-version="true" />
+@{
+    ViewData["Title"] = "Details";
+}
+@{
+    int? carId = httpcontextaccessor.HttpContext.Session.GetInt32("CarId");
+}
+
+@if (carId.HasValue)
+{
+    <p hidden>The Car Id stored in session is: @carId</p>
+}
+else
+{
+    <p>No Car Id stored in session.</p>
+}
+<form method="post">
+<div class="container">
+    <input type="hidden" asp-for="@Model.CarId" />
+    <div class="col-lg-8 border p-3 main-section bg-white">
+        <div class="row" style="
+             font-size: x-large;
+             font-weight: 800;
+             color: darkslategrey;
+             ">
+            Car Details
+        </div>
+        <div class="row m-0">
+            <div class="col-lg-4 left-side-product-box pb-3">
+                <img src="@Model.Car.Imageurl" class=" p-3">
+            </div>
+            <div class="col-lg-8">
+                <div class="right-side-pro-detail border p-3 m-0">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <span><b class="text-success">BRAND~&nbsp;</b><a class="border">@Model.Car.Brand.Name</a></span>
+                            <hr class="m-0 pt-2 mt-2 " style="width: 92px;">
+                            <p class="m-0 p-0">@Model.Car.Name</p>
+                        </div>
+                        <hr class="m-0 pt-2 mt-2">
+
+                        <div class="col-lg-12 pt-2">
+                            <h5><b>Car Detail</b></h5>
+                            <span>
+                                @Html.Raw(Model.Car.Discription)
+                            </span>
+                            <hr class="m-0 pt-2 mt-2">
+                        </div>
+                        <div class="row m-3 border">
+                            <h1>Specification</h1>
+                            <div class="col-lg-5  m-1 border">
+                                <p class="m-0 p-0 price-pro">Transmission:&nbsp;@Model.Car.Transmission</p>
+                                <p class="m-0 p-0 price-pro">Fule Type:&nbsp;@Model.Car.Fule</p>
+                                <hr class="p-0 m-0">
+                            </div>
+                            <div class="col-lg-5 m-1 border">
+                                <p class="m-0 p-0 price-pro">Day Price:&nbsp;<input value="$@Model.Car.DailyPrice" /></p>
+                                <p class="m-0 p-0 price-pro">Week Price:&nbsp;$@Model.Car.WeekPrice</p>
+                                <hr class="p-0 m-0">
+                            </div>
+                        </div>
+                        <hr class="m-0 pt-2 mt-2">
+                        <div class="col-lg-6">
+                            <p class="tag-section"><strong>Vehicle Type : </strong>@Model.Car.Category.Name</p>
+                        </div>
+                        <div class="col-lg-12 mt-3">
+                            <div class="row">
+                                <div class="col-lg-6 pb-2">
+                                        @* <button type="submit" value="Add to Cart" class="btn btn-primary w-100">BookNow</button> *@
+                                        <a asp-action="Index" asp-area="Customer" asp-controller="Booking" class="btn btn-success w-100" asp-route-id="@Model.Car.Id">BookNow</a>
+                                </div>
+                                <div class="col-lg-6">
+                                    <a asp-action="Index" asp-controller="Home" class="btn btn-danger w-100">BACK</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</form>

@@ -1,0 +1,35 @@
+﻿<div class="container">
+<div class="row">
+    <div class="col-9">
+        <h2 class="text-center text-uppercase text-primary">CAR LIST</h2>
+    </div>
+    <div class="col-3">
+        <a asp-action="upsert" class="btn btn-success">
+            <i class="fas fa-plus"></i>&nbsp;Add new product
+        </a>
+    </div>
+</div>
+<div class="rounded border-bottom">
+    <table id="tbldata" class="table table-bordered table-striped table-active">
+        <thead>
+            <tr>
+
+                <th>Name</th>
+                <th>DESCRIPTION</th>
+                <th>Fule</th>
+                <th>Transmission</th>
+                <th>DailyPrice</th>
+                <th>WeekPrice</th>
+                <th>Category</th>
+                <th>Brand</th>
+                <th>ACTIONS</th>
+            </tr>
+        </thead>
+    </table>
+</div>
+</div>
+@section Scripts
+{
+    <script src="~/js/Car.js"></script>
+}
+

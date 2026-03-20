@@ -1,0 +1,12 @@
+C:\Study\Task\CarRentWebApplication.Utility\bin\Debug\net8.0\CarRentWebApplication.Utility.deps.json
+C:\Study\Task\CarRentWebApplication.Utility\bin\Debug\net8.0\CarRentWebApplication.Utility.dll
+C:\Study\Task\CarRentWebApplication.Utility\bin\Debug\net8.0\CarRentWebApplication.Utility.pdb
+C:\Study\Task\CarRentWebApplication.Utility\obj\Debug\net8.0\CarRentWebApplication.Utility.csproj.AssemblyReference.cache
+C:\Study\Task\CarRentWebApplication.Utility\obj\Debug\net8.0\CarRentWebApplication.Utility.GeneratedMSBuildEditorConfig.editorconfig
+C:\Study\Task\CarRentWebApplication.Utility\obj\Debug\net8.0\CarRentWebApplication.Utility.AssemblyInfoInputs.cache
+C:\Study\Task\CarRentWebApplication.Utility\obj\Debug\net8.0\CarRentWebApplication.Utility.AssemblyInfo.cs
+C:\Study\Task\CarRentWebApplication.Utility\obj\Debug\net8.0\CarRentWebApplication.Utility.csproj.CoreCompileInputs.cache
+C:\Study\Task\CarRentWebApplication.Utility\obj\Debug\net8.0\CarRentWebApplication.Utility.dll
+C:\Study\Task\CarRentWebApplication.Utility\obj\Debug\net8.0\refint\CarRentWebApplication.Utility.dll
+C:\Study\Task\CarRentWebApplication.Utility\obj\Debug\net8.0\CarRentWebApplication.Utility.pdb
+C:\Study\Task\CarRentWebApplication.Utility\obj\Debug\net8.0\ref\CarRentWebApplication.Utility.dll

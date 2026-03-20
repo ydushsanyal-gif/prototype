@@ -1,0 +1,147 @@
+﻿@model IEnumerable<CarRentWebApplication.Models.Car>
+@* <div class="row">
+    @foreach (var car in Model)
+    {
+        <div class="col-lg-3 col-md-6">
+            <div class="row p-2">
+                <div class="col-12  p-1" style="border:1px solid #008cba; border-radius: 5px;">
+                    <div class="card" style="border:0px;">
+                        <img src="@car.Imageurl" class="card-img-top rounded" width="200" height="200" />
+                        <div class="pl-1">
+                            <p class="card-title h5"><b style="color:#2c3e50">@car.Name</b></p>
+                            <p class="card-title text-primary">
+                                Description:-<b>@Html.Raw(car.Discription)
+                                </b>
+                            </p>
+                        </div>
+                        <div style="padding-left:5px;">
+                            <p>Day Price: <b class="">₹@car.DailyPrice.ToString("0.00")</b></p>
+                        </div>
+                        <div style="padding-left:5px;">
+                            <p style="color:maroon">Weekly Price: <b class="">₹@car.WeekPrice.ToString("0.00")</b></p>
+                        </div>
+                    </div>
+                    <div>
+                        <a asp-action="Details" class="btn btn-primary form-control" asp-route-id="@car.Id">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+</div> *@
+ 
+@* <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
+<div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="@i" class="@if (i == 0) { <text>active</text> }" aria-label="Slide @(i + 1)"></button>
+        }
+    </div>
+
+    <div class="carousel-inner">
+        @foreach (var car in Model)
+        {
+            <div class="carousel-item @if (car == Model.First()) { <text>active</text> }">
+                <img src="@car.ImageUrl" class="d-block w-100" alt="Card image">
+                <div class="carousel-caption">
+                    <h5>@car.SlideLabel</h5>
+                    <p>@car.SlideContent</p>
+                </div>
+            </div>
+        }
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div> *@
+<div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        @foreach (var car in Model.Select((value, index) => new { Value = value, Index = index }))
+        {
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="@car.Index" class="@if (car.Index == 0) {
+        <text>active</text>
+ }" aria-label="Slide @(car.Index + 1)"></button>
+        }
+    </div>
+
+    <div class="carousel-inner">
+        @foreach (var car in Model.Select((value, index) => new { Value = value, Index = index }))
+        {
+            <div class="carousel-item @if (car.Index == 0) {
+        <text>active</text>
+ }">
+                <img src="@car.Value.Imageurl" class="d-block w-100" alt="Card image">
+                <div class="carousel-caption">
+                    <h5>@car.Value.Name</h5>
+                    <p></p>
+                </div>
+            </div>
+        }
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+
+
+
+<section id="team" class="pb-5">
+    <div class="container">
+        <h5 class="section-title h1">Car Collection</h5>
+        <div class="row">
+            @foreach (var car in Model)
+            {
+                <!-- car column -->
+                <div class="col-xs-12 col-sm-6 col-md-4" style="
+    margin-bottom: 60px;
+    ">
+                <div class="image-flip">
+                    <div class="mainflip flip-0">
+                        <div class="frontside">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                        <p><img class=" img-fluid" src="@car.Imageurl" alt="card image"></p>
+                                        <h4 class="card-title">@car.Name</h4>
+                                        <p class="btn ">Transmission: <b class="text-success">@car.Transmission</b></p>
+                                        <p>Day Price: <b class="">$@car.DailyPrice.ToString("0.00")</b></p>
+                                        <p style="color:maroon">Weekly Price: <b class="">$@car.WeekPrice.ToString("0.00")</b></p>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="backside">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <p><img class=" img-fluid" src="@car.Imageurl" alt="card image"></p>
+                                        <h4 class="card-title">@car.Name</h4>
+                                        <p class="card-text">
+                                            Description:-<b>
+                                                @Html.Raw(car.Discription)
+                                            </b>
+                                        </p>
+                                        <a asp-area="Customer" asp-controller="Home" asp-action="Details" class="btn btn-primary btn-sm" asp-route-id="@car.Id"><i class="fa fa-plus"></i></a>
+                                    </div>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                <!-- ./car column -->
+            }
+        </div>
+    </div>
+</section>

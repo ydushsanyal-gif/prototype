@@ -1,0 +1,108 @@
+﻿@model CarRentWebApplication.Models.VewModels.BookingVM
+@{
+    ViewData["Title"] = "Index";
+}
+<div class="container" style="margin: 40px;padding: 50px;">
+    <div class="row" style="background: ghostwhite;border-radius: 32px;">
+        <h1 class="text-center m-2">BOOKING</h1>
+        <div class="col-6 p-4">
+            <form method="post" asp-action="Index">
+                <div class="col-sm-6">
+                    <div class="form-group m-1">
+                        <label asp-for="Booking.ApplicationUserId" hidden>UserName</label>
+                        <input asp-for="Booking.ApplicationUserId" hidden class="form-control" />
+                        <span asp-validation-for="Booking.ApplicationUserId" class="text-danger"></span>
+                    </div>
+                    <div class="form-group m-1">
+                        <label asp-for="Booking.CarId" hidden>CarName</label>
+                        <input asp-for="Booking.CarId" hidden />
+                        @* <input asp-for="@Model.Car.Name" class="form-control" /> *@
+                        <span asp-validation-for="Booking.CarId" class="text-danger"></span>
+                    </div>
+                    <div class="form-group m-1">
+                        <label asp-for="Booking.Name">Name</label>
+                        <input asp-for="Booking.Name" class="form-control" />
+                        <span asp-validation-for="@Model.Booking.Name" class="text-danger"></span>
+                    </div>
+                    <div class="form-group m-1">
+                        <label asp-for="Booking.Licence">Licence</label>
+                        <input asp-for="Booking.Licence" class="form-control" />
+                        <span asp-validation-for="Booking.Licence" class="text-danger"></span>
+                    </div>
+                    <div class="form-group m-1">
+                        <label asp-for="Booking.StartTime">Start Date</label>
+                        <input type="date" asp-for="Booking.StartTime" class="form-control" min="@DateTime.Now.ToString("yyyy-MM-dd")" oninput="setMinEndDate(this.value); calculateTotalPrice()" />
+                        <span asp-validation-for="Booking.StartTime" class="text-danger"></span>
+                    </div>
+                    <div class="form-group m-1">
+                        <label asp-for="Booking.EndTime">End Date</label>
+                        <input type="date" asp-for="Booking.EndTime" class="form-control" oninput="calculateTotalPrice()" />
+                        <span asp-validation-for="Booking.EndTime" class="text-danger"></span>
+                    </div>
+                    <div class="form-group m-1">
+                        <label asp-for="Booking.TotalPrice">Total Price</label>
+                        <input asp-for="Booking.TotalPrice" id="totalPrice" name="Booking.TotalPrice" class="form-control" readonly />
+                        <span asp-validation-for="Booking.TotalPrice" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="form-group m-3 p-3">
+                    <button type="submit" class="btn btn-primary" style="width: 159px;border-radius: 20px;">
+                        SUBMIT
+                    </button>
+                </div>
+            </form>
+        </div>
+        <div class="col-6">
+            <div class="container ">
+                <div class="row">
+                    <div class="form-group m-3 ">
+                    <img src="@Model.Car.Imageurl" style="width: 361px;border-radius: 47px;"/>
+                    </div>
+                    <div class="form-group m-3">
+                        <h5><b>Car</b></h5>@Model.Car.Name
+                    </div>
+                    <div class="form-group m-3">
+                        <h5><b>Price/Day</b></h5><p class="text-danger" ><b>$</b>@Model.Car.DailyPrice</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function setMaxStartDate(endDate) {
+        var startDateInput = document.querySelector('[name="Booking.StartTime"]');
+        if (startDateInput) {
+            startDateInput.max = endDate;
+            if (startDateInput.value > endDate) {
+                startDateInput.value = endDate;
+            }
+        }
+    }
+    function setMinEndDate(startDate) {
+        var endDateInput = document.querySelector('[name="Booking.EndTime"]');
+        if (endDateInput) {
+            endDateInput.min = startDate;
+            if (endDateInput.value < startDate) {
+                endDateInput.value = startDate;
+            }
+        }
+    }
+</script>
+
+
+<script>
+    function calculateTotalPrice() {
+        var startDate = new Date(document.querySelector('[name="Booking.StartTime"]').value);
+        var endDate = new Date(document.querySelector('[name="Booking.EndTime"]').value);
+        var dailyPrice = parseFloat("@Model.Car.DailyPrice");
+
+        if (startDate && endDate && dailyPrice) {
+            var oneDay = 24 * 60 * 60 * 1000; // hours * minutes * seconds * milliseconds
+            var totalDays = Math.round(Math.abs((startDate - endDate) / oneDay)) + 1; // Add 1 to include both start and end dates
+
+            var totalPrice = totalDays * dailyPrice;
+            document.getElementById("totalPrice").value = totalPrice.toFixed(2);
+        }
+    }
+</script>

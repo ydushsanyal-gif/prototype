@@ -1,0 +1,17 @@
+C:\Study\Task\CarRentWebApplication.DataAccess\bin\Debug\net8.0\CarRentWebApplication.DataAccess.deps.json
+C:\Study\Task\CarRentWebApplication.DataAccess\bin\Debug\net8.0\CarRentWebApplication.DataAccess.runtimeconfig.json
+C:\Study\Task\CarRentWebApplication.DataAccess\bin\Debug\net8.0\CarRentWebApplication.DataAccess.dll
+C:\Study\Task\CarRentWebApplication.DataAccess\bin\Debug\net8.0\CarRentWebApplication.DataAccess.pdb
+C:\Study\Task\CarRentWebApplication.DataAccess\bin\Debug\net8.0\CarRentWebApplication.Models.dll
+C:\Study\Task\CarRentWebApplication.DataAccess\bin\Debug\net8.0\CarRentWebApplication.Models.pdb
+C:\Study\Task\CarRentWebApplication.DataAccess\obj\Debug\net8.0\CarRentWebApplication.DataAccess.csproj.AssemblyReference.cache
+C:\Study\Task\CarRentWebApplication.DataAccess\obj\Debug\net8.0\CarRentWebApplication.DataAccess.GeneratedMSBuildEditorConfig.editorconfig
+C:\Study\Task\CarRentWebApplication.DataAccess\obj\Debug\net8.0\CarRentWebApplication.DataAccess.AssemblyInfoInputs.cache
+C:\Study\Task\CarRentWebApplication.DataAccess\obj\Debug\net8.0\CarRentWebApplication.DataAccess.AssemblyInfo.cs
+C:\Study\Task\CarRentWebApplication.DataAccess\obj\Debug\net8.0\CarRentWebApplication.DataAccess.csproj.CoreCompileInputs.cache
+C:\Study\Task\CarRentWebApplication.DataAccess\obj\Debug\net8.0\CarRentW.00CE12A9.Up2Date
+C:\Study\Task\CarRentWebApplication.DataAccess\obj\Debug\net8.0\CarRentWebApplication.DataAccess.dll
+C:\Study\Task\CarRentWebApplication.DataAccess\obj\Debug\net8.0\refint\CarRentWebApplication.DataAccess.dll
+C:\Study\Task\CarRentWebApplication.DataAccess\obj\Debug\net8.0\CarRentWebApplication.DataAccess.pdb
+C:\Study\Task\CarRentWebApplication.DataAccess\obj\Debug\net8.0\CarRentWebApplication.DataAccess.genruntimeconfig.cache
+C:\Study\Task\CarRentWebApplication.DataAccess\obj\Debug\net8.0\ref\CarRentWebApplication.DataAccess.dll

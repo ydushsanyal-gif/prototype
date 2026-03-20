@@ -1,0 +1,35 @@
+﻿
+@{
+    ViewData["Title"] = "Booking Confirmation";
+    var payid = ViewBag.Payid;
+}
+
+
+@* 
+<h2>Booking Confirmation</h2>
+
+<p>@payid</p>
+
+    <h1>YOUR PAYMENT </h1> *@
+
+
+<div class="container row m-4">
+    <div class="col-12 text-center">
+        <h1 class="text-primary text-center">
+            Order Submitted Successfully
+        </h1><br />
+        <img src="~/Image/pay.jpg"  style="
+    width: 280px;
+" />
+    </div>
+    <div class="col-12 text-center" style="color:green">
+        <br />
+        Thankyou Your Booking is Conformed! <br />
+        We have received your Payment and we will ready your car is ready in Booking Date!
+        <br />
+        Your paymentId is : <a class="text-center" style="background: black;width: 326px;text-decoration: none;color: white;border-radius: 8px;" ">
+            <b>@payid
+        </a>
+    </div>
+</div>
+@* <a asp-action=""></a> *@

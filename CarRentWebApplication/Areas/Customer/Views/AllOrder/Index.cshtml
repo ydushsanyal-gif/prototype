@@ -1,0 +1,130 @@
+﻿@using Microsoft.Extensions.Options    @*for stripe *@
+ @inject IOptions<CarRentWebApplication.Utility.StripeSettings> stripe;
+@* <div class="container">
+    <script src="https://js.stripe.com/v1/"></script>
+    <div class="row">
+        <div class="col-12">
+            <h2 class="text-center text-uppercase text-primary">All-Orders</h2>
+        </div>
+    </div>
+    <div class="rounded border-bottom">
+        <table id="tbldata" class="table table-bordered table-striped table-active">
+            <thead>
+                <tr>
+                    <th>UserID</th>
+                    <th>Name</th>
+                    <th>Licence Number</th>
+                    <th>Car Name</th>
+                    <th>Start-Date</th>
+                    <th>End-Date</th>
+                    <th>Appovel</th>
+                    <th>paymentId</th>
+                    <th>TotalPrice</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+</div>
+
+@section Scripts
+{
+    <script src="~/js/AllOrder.js"></script>
+    
+
+
+} *@
+@model IEnumerable<CarRentWebApplication.Models.Booking>
+
+<div class="container border m-3 p-3" >
+    <h1 class="text-primary text-center">Resent Orders</h1>
+    @foreach (var list in Model)
+    {
+
+        <div class="container m-1 p-1">
+
+            <div class="card">
+
+                <div class="row m-1">
+                    <div class="col-2">
+                        <img class="card-img-top" src="@list.Car.Imageurl" alt="Card image cap">
+                    </div>
+
+
+                </div>
+                <div class="container m-1">
+                    <div class="row ">
+                        <div>
+                            <table class="table table-bordered table-hover">
+                                <thead>
+                                <th>UserID</th>
+                                <th>Name</th>
+                                <th>Licence Number</th>
+                                <th>Car Name</th>
+                                <th>Start-Date</th>
+                                <th>End-Date</th>
+                                    @*   <th>Appovel</th>
+                            <th>paymentId</th> *@
+                                <th>TotalPrice</th>
+                                <th>Action</th>
+                                </thead>
+                                <tbody>
+                                <td>@list.ApplicationUser.Email</td>
+                                <td>@list.Name</td>
+                                <td>@list.Licence</td>
+                                <td>@list.Car.Name</td>
+                                <td>@list.StartTime</td>
+                                <td>@list.EndTime</td>
+                                <td>@list.TotalPrice</td>
+                                <input type="hidden" value="@list.PaymentId" />
+                                    @if (list.PaymentId == null)
+                                    {
+                                    <td>
+
+                                        <form id="paymentForm" action="/Customer/AllOrder/Pay/@list.Id" method="POST">
+                                                @{
+                                                    //var BookingId = list.Id;
+                                                    var OrderTotalAmount = list.TotalPrice * 100;  //iske baadd go to summary vala controller
+                                                }
+                                            <input type="hidden" name="amount" value="@OrderTotalAmount" />
+                                            <script src="https://checkout.stripe.com/checkout.js" class="stripe-button"
+                                                    data-key="@stripe.Value.Publishablekey"
+                                                    data-amount="@OrderTotalAmount"
+                                                @* data-id="@BookingId" *@
+                                                    data-name="CarBooking"
+                                                    data-description="Invoice Payment"
+                                                    data-label="Pay"
+                                                    data-image="https://stripe.com/img/documentation/checkout/marketplace.png"
+                                                    data-locale="auto"
+                                                    data-currency="usd">
+                                            </script>
+                                        </form>
+                                        </td>
+                                    }
+                                    else
+                                    {
+                                    <td style="background: green;color: white;">
+                                        SuccessFully
+                                    </td>
+                                    }
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+
+                @*  <div class="card-body">
+            <h5 class="card-title">Card title</h5>
+            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+            <a href="#" class="btn btn-primary">Go somewhere</a>
+            </div> *@
+            </div>
+        </div>
+
+    }
+</div>
+
+
+
